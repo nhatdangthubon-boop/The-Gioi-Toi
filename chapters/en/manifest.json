@@ -6,10 +6,58 @@
     {
       "id": "ch1",
       "number": 1,
-      "title": "Chapter 1: 25/11/2026 (Coming Soon)",
+      "title": "Chapter 1: 25/11/2026",
       "file": "chapters/en/ch1.html",
       "bgm": "audio/ch1.mp3",
       "mood": "calm"
+    },
+    {
+      "id": "ch2",
+      "number": 2,
+      "title": "Chapter 2: The First Sign",
+      "file": "chapters/en/ch2.html",
+      "bgm": "audio/ch2.mp3",
+      "mood": "mystery"
+    },
+    {
+      "id": "ch3",
+      "number": 3,
+      "title": "Chapter 3: Point of Intersection",
+      "file": "chapters/en/ch3.html",
+      "bgm": "audio/ch3.mp3",
+      "mood": "mystery"
+    },
+    {
+      "id": "ch4",
+      "number": 4,
+      "title": "Chapter 4: 21:00",
+      "file": "chapters/en/ch4.html",
+      "bgm": "audio/ch4_horror.mp3",
+      "mood": "horror"
+    },
+    {
+      "id": "ch5",
+      "number": 5,
+      "title": "Chapter 5: Side Character",
+      "file": "chapters/en/ch5.html",
+      "bgm": "audio/ch5_horror.mp3",
+      "mood": "horror"
+    },
+    {
+      "id": "ch6",
+      "number": 6,
+      "title": "Chapter 6: Awakening?",
+      "file": "chapters/en/ch6.html",
+      "bgm": "audio/ch6_mystery.mp3",
+      "mood": "mystery"
+    },
+    {
+      "id": "ch7",
+      "number": 7,
+      "title": "Chapter 7: The Missing",
+      "file": "chapters/en/ch7.html",
+      "bgm": "audio/ch7_discandium.mp3",
+      "mood": "underground"
     }
   ]
 }
