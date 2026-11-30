@@ -1,0 +1,13 @@
+HƯỚNG DẪN THÊM NHẠC NỀN (.MP3)
+==============================
+Đặt các file nhạc nền .mp3 (khuyên dùng 96-128kbps để tải nhanh trên 4G) vào chính thư mục audio/ này theo đúng tên trong chapters/vi/manifest.json:
+- ch1.mp3          (Chương 1: Học đường nhẹ nhàng / bí ẩn)
+- ch2.mp3          (Chương 2: Mưa giông / hồi hộp)
+- ch3.mp3          (Chương 3: Điều tra / căng thẳng)
+- ch4_horror.mp3   (Chương 4: Thảm họa 21:00 / kinh dị)
+- ch5_horror.mp3   (Chương 5: Sinh tồn / rợn người)
+- ch6_mystery.mp3  (Chương 6: Đấu trí / giải mã thế giới)
+- ch7_discandium.mp3 (Chương 7: Thế giới ngầm / chợ đen / vượt ngục)
+
+Lưu ý: Nếu bạn chưa bỏ file .mp3 vào, web vẫn TỰ ĐỘNG phát âm nền dark-ambient nhẹ bằng Web Audio (không bao giờ bị lỗi).
+Bạn cũng có thể đổi nhạc ngay giữa một đoạn văn bằng cách thêm thuộc tính data-bgm="audio/ten_file.mp3" vào thẻ <p> hoặc <div>.

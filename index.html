@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thế giới &amp; Tôi — Web Reader</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#" class="brand" id="brand-link">
+        <span class="brand-title" id="book-title">Thế giới &amp; Tôi</span>
+        <span class="brand-sub" id="book-sub">Phần 1</span>
+      </a>
+      <div class="controls">
+        <select id="chapter-select" class="chapter-select" aria-label="Chọn chương"></select>
+        <button id="btn-lang" class="btn" title="Đổi ngôn ngữ Việt / Anh">VI | EN</button>
+        <button id="btn-cast" class="btn">Nhân vật</button>
+        <button id="btn-font-dec" class="btn" title="Giảm cỡ chữ">A-</button>
+        <button id="btn-font-inc" class="btn" title="Tăng cỡ chữ">A+</button>
+        <button id="btn-theme" class="btn" title="Chế độ đọc ban đêm">Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="audio-bar">
+    <div class="audio-left">
+      <button id="btn-bgm" class="btn">♪ Bật nhạc nền</button>
+      <button id="btn-sfx" class="btn active">SFX: Bật</button>
+      <span id="track-status" class="track-status"></span>
+    </div>
+    <div class="audio-right">
+      <span>Âm lượng</span>
+      <input id="vol-slider" class="vol-slider" type="range" min="0" max="1" step="0.05" value="0.45">
+    </div>
+  </div>
+
+  <main class="reader-wrap">
+    <div id="chapter-content">Đang tải chương...</div>
+    <nav class="nav-footer">
+      <button id="btn-prev" class="nav-btn">← Chương trước</button>
+      <button id="btn-next" class="nav-btn">Chương sau →</button>
+    </nav>
+  </main>
+
+  <div id="cast-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong style="font-size:1.1rem; color:var(--accent-text);">Giới thiệu nhân vật</strong>
+        <button id="btn-close-cast" class="btn">Đóng</button>
+      </div>
+      
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script>
+    const state = {
+      lang: localStorage.getItem('tgvt_lang') || 'vi',
+      manifest: null,
+      currentIndex: 0,
+      fontSize: parseInt(localStorage.getItem('tgvt_font') || '18', 10),
+      dark: localStorage.getItem('tgvt_dark') === '1'
+    };
+
+    const els = {
+      title: document.getElementById('book-title'),
+      sub: document.getElementById('book-sub'),
+      select: document.getElementById('chapter-select'),
+      content: document.getElementById('chapter-content'),
+      btnLang: document.getElementById('btn-lang'),
+      btnCast: document.getElementById('btn-cast'),
+      btnCloseCast: document.getElementById('btn-close-cast'),
+      castModal: document.getElementById('cast-modal'),
+      btnTheme: document.getElementById('btn-theme'),
+      btnBgm: document.getElementById('btn-bgm'),
+      btnSfx: document.getElementById('btn-sfx'),
+      vol: document.getElementById('vol-slider'),
+      prev: document.getElementById('btn-prev'),
+      next: document.getElementById('btn-next')
+    };
+
+    function applyPrefs() {
+      document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+      document.body.classList.toggle('dark-mode', state.dark);
+      els.btnTheme.textContent = state.dark ? 'Sáng' : 'Tối';
+      els.btnLang.textContent = state.lang === 'vi' ? 'VI ▸ EN' : 'EN ▸ VI';
+    }
+
+    async function loadManifest(lang) {
+      state.lang = lang;
+      localStorage.setItem('tgvt_lang', lang);
+      applyPrefs();
+      const res = await fetch(`chapters/${lang}/manifest.json?v=${Date.now()}`);
+      state.manifest = await res.json();
+      els.title.textContent = state.manifest.bookTitle;
+      els.sub.textContent = state.manifest.subtitle;
+      els.select.innerHTML = '';
+      state.manifest.chapters.forEach((ch, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = ch.title;
+        els.select.appendChild(opt);
+      });
+      const savedIdx = parseInt(localStorage.getItem('tgvt_ch_' + lang) || '0', 10);
+      const idx = Math.min(savedIdx, state.manifest.chapters.length - 1);
+      await loadChapter(idx);
+    }
+
+    let sfxObserver = null;
+    async function loadChapter(idx) {
+      state.currentIndex = idx;
+      localStorage.setItem('tgvt_ch_' + state.lang, String(idx));
+      els.select.value = String(idx);
+      const ch = state.manifest.chapters[idx];
+      els.content.innerHTML = '<p style="text-align:center;color:var(--muted);">Đang tải...</p>';
+      const res = await fetch(`${ch.file}?v=${Date.now()}`);
+      els.content.innerHTML = await res.text();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      els.prev.disabled = idx <= 0;
+      els.next.disabled = idx >= state.manifest.chapters.length - 1;
+
+      if (window.StoryAudio.isBgmOn()) {
+        window.StoryAudio.playTrack(ch.bgm, ch.mood);
+      }
+
+      // Setup scroll-triggered SFX & per-scene BGM switches
+      if (sfxObserver) sfxObserver.disconnect();
+      const triggered = new WeakSet();
+      sfxObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.dataset.sfx && !triggered.has(el)) {
+            triggered.add(el);
+            window.StoryAudio.playSfx(el.dataset.sfx);
+          }
+          if (el.dataset.bgm && window.StoryAudio.isBgmOn()) {
+            window.StoryAudio.playTrack(el.dataset.bgm, el.dataset.mood || ch.mood);
+          }
+        });
+      }, { threshold: 0.65 });
+      els.content.querySelectorAll('[data-sfx], [data-bgm]').forEach(el => sfxObserver.observe(el));
+    }
+
+    els.select.addEventListener('change', e => loadChapter(parseInt(e.target.value, 10)));
+    els.prev.addEventListener('click', () => { if (state.currentIndex > 0) loadChapter(state.currentIndex - 1); });
+    els.next.addEventListener('click', () => { if (state.currentIndex < state.manifest.chapters.length - 1) loadChapter(state.currentIndex + 1); });
+    els.btnLang.addEventListener('click', () => loadManifest(state.lang === 'vi' ? 'en' : 'vi'));
+    els.btnTheme.addEventListener('click', () => {
+      state.dark = !state.dark;
+      localStorage.setItem('tgvt_dark', state.dark ? '1' : '0');
+      applyPrefs();
+    });
+    document.getElementById('btn-font-inc').addEventListener('click', () => {
+      state.fontSize = Math.min(26, state.fontSize + 2);
+      localStorage.setItem('tgvt_font', String(state.fontSize));
+      applyPrefs();
+    });
+    document.getElementById('btn-font-dec').addEventListener('click', () => {
+      state.fontSize = Math.max(14, state.fontSize - 2);
+      localStorage.setItem('tgvt_font', String(state.fontSize));
+      applyPrefs();
+    });
+    els.btnCast.addEventListener('click', () => els.castModal.classList.add('open'));
+    els.btnCloseCast.addEventListener('click', () => els.castModal.classList.remove('open'));
+    els.castModal.addEventListener('click', e => { if (e.target === els.castModal) els.castModal.classList.remove('open'); });
+
+    els.btnBgm.addEventListener('click', () => {
+      const ch = state.manifest.chapters[state.currentIndex];
+      const on = window.StoryAudio.toggleBgm(ch.bgm, ch.mood);
+      els.btnBgm.classList.toggle('active', on);
+      els.btnBgm.textContent = on ? '♪ Tắt nhạc nền' : '♪ Bật nhạc nền';
+    });
+    els.btnSfx.addEventListener('click', () => {
+      const on = window.StoryAudio.toggleSfx();
+      els.btnSfx.classList.toggle('active', on);
+      els.btnSfx.textContent = on ? 'SFX: Bật' : 'SFX: Tắt';
+    });
+    els.vol.addEventListener('input', e => window.StoryAudio.setVolume(e.target.value));
+
+    applyPrefs();
+    loadManifest(state.lang);
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "lang": "vi",
+  "bookTitle": "Thế giới & Tôi",
+  "subtitle": "Phần 1 · Tác giả: (Đ) và Khanhbietve",
+  "chapters": [
+    {
+      "id": "ch1",
+      "number": 1,
+      "title": "Chương 1: 25/11/2026",
+      "file": "chapters/vi/ch1.html",
+      "bgm": "audio/ch1.mp3",
+      "mood": "calm"
+    },
+    {
+      "id": "ch2",
+      "number": 2,
+      "title": "Chương 2: Dấu hiệu đầu tiên",
+      "file": "chapters/vi/ch2.html",
+      "bgm": "audio/ch2.mp3",
+      "mood": "mystery"
+    },
+    {
+      "id": "ch3",
+      "number": 3,
+      "title": "Chương 3: Điểm giao thoa",
+      "file": "chapters/vi/ch3.html",
+      "bgm": "audio/ch3.mp3",
+      "mood": "mystery"
+    },
+    {
+      "id": "ch4",
+      "number": 4,
+      "title": "Chương 4: 21:00",
+      "file": "chapters/vi/ch4.html",
+      "bgm": "audio/ch4_horror.mp3",
+      "mood": "horror"
+    },
+    {
+      "id": "ch5",
+      "number": 5,
+      "title": "Chương 5: Nhân vật phụ",
+      "file": "chapters/vi/ch5.html",
+      "bgm": "audio/ch5_horror.mp3",
+      "mood": "horror"
+    },
+    {
+      "id": "ch6",
+      "number": 6,
+      "title": "Chương 6: Sự thức tỉnh?",
+      "file": "chapters/vi/ch6.html",
+      "bgm": "audio/ch6_mystery.mp3",
+      "mood": "mystery"
+    },
+    {
+      "id": "ch7",
+      "number": 7,
+      "title": "Chương 7: Người mất tích",
+      "file": "chapters/vi/ch7.html",
+      "bgm": "audio/ch7_discandium.mp3",
+      "mood": "underground"
+    }
+  ]
+}

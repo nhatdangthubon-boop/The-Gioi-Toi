@@ -1,0 +1,21 @@
+HƯỚNG DẪN UP WEB LÊN CLOUDFLARE PAGES & CHÈN NHẠC NỀN
+======================================================
+
+1. CÁCH UP WEB LẦN ĐẦU (MIỄN PHÍ, NHANH CẢ Ở VIỆT NAM & ÚC):
+   - Giải nén file The_gioi_va_Toi_Web_Reader_v2.zip thành một thư mục.
+   - Đăng nhập https://dash.cloudflare.com/
+   - Ở menu bên trái: bấm "Compute (Workers)" -> "Workers & Pages".
+   - Bấm "Create" -> chuyển sang tab "Pages" -> chọn "Upload assets" (Direct Upload).
+   - Đặt tên dự án (ví dụ: the-gioi-va-toi) -> kéo thả toàn bộ thư mục vừa giải nén vào -> bấm "Deploy site".
+   - Đợi ~30 giây là có link web chính thức chia sẻ cho độc giả!
+
+2. CÁCH CHÈN NHẠC NỀN (.MP3):
+   - Tải các bản nhạc nền .mp3 bạn thích (từ Pixabay Music, Mixkit, hoặc nhạc tự tạo).
+   - Bỏ vào thư mục audio/ và đặt tên khớp với chapters/vi/manifest.json (ví dụ: ch1.mp3, ch4_horror.mp3, ch7_discandium.mp3).
+   - Kéo thả lại thư mục lên Cloudflare Pages để cập nhật.
+   - (Khi chưa có file .mp3, web vẫn tự phát âm nền ambient nhẹ bằng Web Audio, không bao giờ lỗi.)
+
+3. CÁCH CẬP NHẬT CHƯƠNG MỚI HOẶC BẢN TIẾNG ANH:
+   - Chương tiếng Việt mới: bỏ vào chapters/vi/ và thêm 1 dòng vào chapters/vi/manifest.json.
+   - Chương tiếng Anh mới: bỏ vào chapters/en/ và thêm 1 dòng vào chapters/en/manifest.json.
+   - Toàn bộ ảnh trong assets/ và nhạc trong audio/ được DÙNG CHUNG cho cả hai ngôn ngữ!
