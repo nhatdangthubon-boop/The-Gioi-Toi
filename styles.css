@@ -10,7 +10,7 @@
   --dread-bg: rgba(90, 18, 11, 0.08);
   --bar-bg: rgba(244, 235, 212, 0.94);
   --font-size: 19.5px;
-  --book-font: "Crimson Pro", "EB Garamond", "Minion Pro", Georgia, "Times New Roman", serif;
+  --book-font: "Palatino Linotype", "Book Antiqua", Palatino, "Crimson Pro", Georgia, serif;
 }
 
 body.dark-mode {
@@ -71,7 +71,7 @@ body {
   color: var(--ink);
 }
 .brand-title {
-  font-family: "EB Garamond", var(--book-font);
+  font-family: var(--book-font);
   font-weight: 600;
   font-size: 1.15rem;
   letter-spacing: 0.03em;
@@ -149,7 +149,7 @@ body {
 
 /* Centered Classic Book Chapter Opener (Minion Pro style) */
 .chapter-heading {
-  font-family: "EB Garamond", var(--book-font);
+  font-family: var(--book-font);
   font-size: 1.9rem;
   font-weight: 500;
   font-variant-caps: small-caps;
@@ -163,7 +163,7 @@ body {
 }
 
 .pov-tag {
-  font-family: "EB Garamond", var(--book-font);
+  font-family: var(--book-font);
   font-weight: 600;
   font-variant-caps: small-caps;
   letter-spacing: 0.09em;
@@ -175,7 +175,7 @@ body {
 }
 
 .time-stamp {
-  font-family: "EB Garamond", var(--book-font);
+  font-family: var(--book-font);
   font-size: 0.95rem;
   font-style: italic;
   color: var(--accent-text);
@@ -201,17 +201,6 @@ body {
   text-indent: 0;
 }
 
-/* Elegant Classical Drop Cap on the very first narrative paragraph of each chapter */
-.chapter-block > p:first-of-type::first-letter {
-  font-family: "EB Garamond", var(--book-font);
-  float: left;
-  font-size: 3.15em;
-  line-height: 0.84;
-  padding: 4px 8px 0 0;
-  font-weight: 500;
-  color: var(--ink);
-}
-
 .chapter-block p.dlg {
   text-indent: 1.1em;
   margin-bottom: 0.48em;
@@ -226,7 +215,7 @@ body {
 }
 
 .chapter-end-mark {
-  font-family: "EB Garamond", var(--book-font);
+  font-family: var(--book-font);
   font-style: italic;
   text-align: center;
   color: var(--muted);
@@ -278,7 +267,7 @@ body {
 }
 
 .sfx-line, .echo-call {
-  font-family: "EB Garamond", var(--book-font);
+  font-family: var(--book-font);
   font-size: 1.28rem;
   font-weight: 700;
   font-style: italic;
@@ -290,7 +279,7 @@ body {
 }
 
 .dread-line {
-  font-family: "EB Garamond", var(--book-font);
+  font-family: var(--book-font);
   font-size: 1.42rem;
   font-weight: 700;
   letter-spacing: 0.12em;
