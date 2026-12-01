@@ -8,6 +8,57 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .info-section {
+      border: 1px solid var(--hair, #CFC3AC);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: rgba(139, 58, 43, 0.04);
+    }
+    .info-section h4 {
+      margin: 0 0 8px;
+      color: var(--accent-text, #732B1E);
+      font-size: 1rem;
+      border-bottom: 1px solid var(--hair, #CFC3AC);
+      padding-bottom: 4px;
+    }
+    .info-section p, .info-section li {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin: 4px 0;
+    }
+    .info-section ul {
+      margin: 6px 0 6px 18px;
+      padding: 0;
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px;
+      font-size: 0.9rem;
+    }
+    .info-table th, .info-table td {
+      border: 1px solid var(--hair, #CFC3AC);
+      padding: 5px 8px;
+      text-align: left;
+    }
+    .info-prophecy {
+      font-style: italic;
+      text-align: center;
+      padding: 8px 10px;
+      border-left: 3px solid var(--accent, #8B3A2B);
+      background: rgba(139, 58, 43, 0.05);
+      margin: 6px 0;
+    }
+    .info-lock-note {
+      font-size: 0.86rem;
+      color: var(--muted, #666);
+      text-align: center;
+      margin-top: 8px;
+      font-style: italic;
+    }
+  </style>
 </head>
 <body>
   <header class="top-bar">
@@ -19,6 +70,7 @@
       <div class="controls">
         <select id="chapter-select" class="chapter-select" aria-label="Chọn chương"></select>
         <button id="btn-lang" class="btn" title="Đổi ngôn ngữ Việt / Anh">VI | EN</button>
+        <button id="btn-info" class="btn" title="Sổ tay thông tin theo chương đang đọc">Sổ tay</button>
         <button id="btn-cast" class="btn">Nhân vật</button>
         <button id="btn-font-dec" class="btn" title="Giảm cỡ chữ">A-</button>
         <button id="btn-font-inc" class="btn" title="Tăng cỡ chữ">A+</button>
@@ -53,12 +105,146 @@
         <strong style="font-size:1.1rem; color:var(--accent-text);">Giới thiệu nhân vật</strong>
         <button id="btn-close-cast" class="btn">Đóng</button>
       </div>
-      
+    </div>
+  </div>
+
+  <div id="info-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:680px; max-height:82vh; overflow-y:auto;">
+      <div class="modal-header">
+        <strong id="info-modal-title" style="font-size:1.1rem; color:var(--accent-text);">Sổ tay Thông tin</strong>
+        <button id="btn-close-info" class="btn">Đóng</button>
+      </div>
+      <div id="info-modal-body" style="margin-top:10px;"></div>
     </div>
   </div>
 
   <script src="audio.js"></script>
   <script>
+    const LORE_BY_CHAPTER = {
+      vi: [
+        {
+          ch: 3,
+          title: 'Chương 3: Điểm giao thoa',
+          html: `
+            <p><strong>Đoạn thơ tiên tri</strong></p>
+            <div class="info-prophecy">
+              “Tại nơi không gian thời gian giao thoa,<br>
+              Vùng đất chúng ta từng biết,<br>
+              Sẽ biến thành mảnh đất thánh,<br>
+              Nơi chiến tranh là tàn dư,<br>
+              Nơi quái vật không thể thiếu,<br>
+              Nơi con người chỉ còn là hạt cát…”
+            </div>
+          `
+        },
+        {
+          ch: 6,
+          title: 'Chương 6: Sự thức tỉnh?',
+          html: `
+            <p><strong>1. Ba Chiều không gian</strong></p>
+            <table class="info-table">
+              <tr><th>Chiều không gian</th><th>Tên gọi khác</th><th>Chủ thể ngự trị</th></tr>
+              <tr><td><strong>Ascandium</strong></td><td>Tầng trên / Thần Giới</td><td>Ngự trị bởi <strong>???</strong></td></tr>
+              <tr><td><strong>Medium</strong></td><td>Hạ giới / Nhân Gian</td><td>Ngự trị bởi <strong>???</strong></td></tr>
+              <tr><td><strong>Discandium</strong></td><td>Tầng dưới / Thế giới ngầm</td><td>Ngự trị bởi <strong>???</strong></td></tr>
+            </table>
+            <p><strong>2. Hiện tượng Đứt gãy thời gian theo vùng</strong></p>
+            <ul>
+              <li><strong>Cơ chế:</strong> Trật tự thời gian cũ bị phá vỡ khi Cánh Cổng mở toang. Mỗi khu vực vận hành theo nhịp ngày – đêm và tốc độ trôi khác hẳn nhau (như 9 giờ tối nhưng ngoài trời phủ sương trắng 5 giờ sáng, đồng hồ chạy ngược).</li>
+            </ul>
+            <p><strong>3. Ba thành phần của con người &amp; Cơ chế Biến dị</strong></p>
+            <ul>
+              <li><strong>Core (Linh hồn / Lõi):</strong> Nguồn gốc, hình dạng trần trụi nhất của một con người và còn chính là <strong>nguồn gốc năng lực</strong>.</li>
+              <li><strong>Tiềm năng (Potential):</strong> Thứ đưa những khả năng đi xa hơn — chiếc cân đong đếm khả năng phát triển.</li>
+              <li><strong>Bóng tối (Darkness):</strong> Phần tiêu cực, nỗi sợ và bản năng tối tăm ẩn sâu trong mỗi người.</li>
+              <li><strong>Cơ chế biến dị:</strong> Chết đi lúc Cánh Cổng mở làm đứt cân bằng giữa ba thành phần dẫn tới biến dị (mức độ hung tợn tùy độ sâu của Bóng tối). Với cơ chế biến dị, <strong>Tiềm năng đôi lúc sẽ đóng vai trò để… ???</strong></li>
+            </ul>
+          `
+        },
+        {
+          ch: 7,
+          title: 'Chương 7: Người mất tích',
+          html: `
+            <ul>
+              <li><strong>Chợ đen ngầm &amp; The Game (Discandium):</strong> Không gian ngầm náo nhiệt và mờ ám dưới vòm đá khổng lồ, nơi <strong>Các Chòm Sao</strong> tài trợ cho <strong>The Game</strong> (mùa thứ 249, do <strong>Irask</strong> điều hành) — mảnh ghép của chuỗi mất tích kéo dài 20 năm.</li>
+            </ul>
+          `
+        },
+        {
+          ch: 8,
+          title: 'Chương 8: Phía sau ánh sáng',
+          html: `
+            <ul>
+              <li><strong>Quy tắc Chấp nhận bản thân:</strong> <em>Core</em> là nơi trần trụi tuyệt đối và chỉ nói sự thật. Muốn chạm được vào <em>Core</em> của mình, phải đi xuyên qua và chấp nhận toàn bộ ký ức đau thương, vết thương lòng của bản thân.</li>
+              <li><strong>Tinh chỉnh Core &amp; Sử dụng năng lực dư thừa:</strong> Quầng hào quang khi thiền chỉ là phần dư âm. Vô tình kích hoạt năng lực khi chưa kiểm soát tạo ra <strong>sử dụng năng lực dư thừa</strong>, gây hụt hơi và phản phệ (như chảy máu mũi).</li>
+              <li><strong>Core tối màu của Quái vật:</strong> Bên trong quái vật biến dị vẫn có thể tồn tại khối <em>Core</em> màu tối sẫm, vẩn đục — giam giữ mảnh ý thức và nỗi đau cuối cùng của con người.</li>
+            </ul>
+          `
+        }
+      ],
+      en: [
+        {
+          ch: 3,
+          title: 'Chapter 3: Point of Intersection',
+          html: `
+            <p><strong>The Prophecy Verse</strong></p>
+            <div class="info-prophecy">
+              “Where space and time intersect,<br>
+              The land we once knew,<br>
+              Shall become sacred ground,<br>
+              Where war is a remnant,<br>
+              Where monsters are inevitable,<br>
+              Where humans are nothing but grains of sand…”
+            </div>
+          `
+        },
+        {
+          ch: 6,
+          title: 'Chapter 6: Awakening?',
+          html: `
+            <p><strong>1. The Three Dimensions</strong></p>
+            <table class="info-table">
+              <tr><th>Dimension</th><th>Also Known As</th><th>Ruled By</th></tr>
+              <tr><td><strong>Ascandium</strong></td><td>Upper World / Realm of Gods</td><td>Ruled by <strong>???</strong></td></tr>
+              <tr><td><strong>Medium</strong></td><td>Earth / Human World</td><td>Ruled by <strong>???</strong></td></tr>
+              <tr><td><strong>Discandium</strong></td><td>Lower World / Underground</td><td>Ruled by <strong>???</strong></td></tr>
+            </table>
+            <p><strong>2. Regional Time Fracture</strong></p>
+            <ul>
+              <li><strong>Mechanism:</strong> The old order of time shattered when the Gate opened. Each zone runs on its own chaotic day-night cycle and flow (such as 5 a.m. freezing fog at 9 p.m., or clocks ticking backwards).</li>
+            </ul>
+            <p><strong>3. Three Human Components &amp; Mutation</strong></p>
+            <ul>
+              <li><strong>Core (Soul):</strong> A person's origin, most naked form, and the <strong>root of their power</strong>.</li>
+              <li><strong>Potential:</strong> What pushes abilities further—the scale measuring how far a person can grow.</li>
+              <li><strong>Darkness:</strong> Hidden fears, negativity, and dark instincts inside every human.</li>
+              <li><strong>Mutation:</strong> Dying while the Gate is open breaks the balance, causing monsterization shaped by Darkness. In mutation, <strong>Potential sometimes plays a role to… ???</strong></li>
+            </ul>
+          `
+        },
+        {
+          ch: 7,
+          title: 'Chapter 7: The Missing',
+          html: `
+            <ul>
+              <li><strong>Underground Black Market &amp; The Game (Discandium):</strong> A bustling, shady underground realm beneath a giant stone dome where the <strong>Constellations</strong> sponsor <strong>The Game</strong> (Season 249, hosted by <strong>Irask</strong>)—tied to the 20-year chain of disappearances.</li>
+            </ul>
+          `
+        },
+        {
+          ch: 8,
+          title: 'Chapter 8: Behind the Light',
+          html: `
+            <ul>
+              <li><strong>Rule of Self-Acceptance:</strong> Because the <em>Core</em> is completely naked and can only tell the truth, touching your own <em>Core</em> requires walking through and accepting all your painful memories and wounds.</li>
+              <li><strong>Core Refining &amp; Wasted Energy:</strong> A meditation halo is only leftover spill. Triggering power accidentally without control causes <strong>wasted energy</strong>, leading to exhaustion and backlash (such as nosebleeds).</li>
+              <li><strong>Darkened Monster Core:</strong> A monsterized human can still hold a dark, murky <em>Core</em> trapping fragments of their human awareness and final pain.</li>
+            </ul>
+          `
+        }
+      ]
+    };
+
     const state = {
       lang: localStorage.getItem('tgvt_lang') || 'vi',
       manifest: null,
@@ -73,6 +259,11 @@
       select: document.getElementById('chapter-select'),
       content: document.getElementById('chapter-content'),
       btnLang: document.getElementById('btn-lang'),
+      btnInfo: document.getElementById('btn-info'),
+      btnCloseInfo: document.getElementById('btn-close-info'),
+      infoModal: document.getElementById('info-modal'),
+      infoTitle: document.getElementById('info-modal-title'),
+      infoBody: document.getElementById('info-modal-body'),
       btnCast: document.getElementById('btn-cast'),
       btnCloseCast: document.getElementById('btn-close-cast'),
       castModal: document.getElementById('cast-modal'),
@@ -87,8 +278,46 @@
     function applyPrefs() {
       document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
       document.body.classList.toggle('dark-mode', state.dark);
-      els.btnTheme.textContent = state.dark ? 'Sáng' : 'Tối';
+      els.btnTheme.textContent = state.dark ? (state.lang === 'vi' ? 'Sáng' : 'Light') : (state.lang === 'vi' ? 'Tối' : 'Dark');
       els.btnLang.textContent = state.lang === 'vi' ? 'VI ▸ EN' : 'EN ▸ VI';
+      els.btnInfo.textContent = state.lang === 'vi' ? 'Sổ tay' : 'Info';
+      els.btnCast.textContent = state.lang === 'vi' ? 'Nhân vật' : 'Cast';
+    }
+
+    function renderInfoModal() {
+      const chObj = state.manifest && state.manifest.chapters[state.currentIndex];
+      const currentNum = chObj ? chObj.number : 1;
+      const isVi = state.lang === 'vi';
+      els.infoTitle.textContent = isVi
+        ? `Sổ tay Thông tin (Đã mở đến Chương ${currentNum})`
+        : `Info Notebook (Unlocked up to Chapter ${currentNum})`;
+
+      const entries = (LORE_BY_CHAPTER[state.lang] || []).filter(item => item.ch <= currentNum);
+      if (entries.length === 0) {
+        els.infoBody.innerHTML = `<p class="info-lock-note">${
+          isVi
+            ? 'Chưa có thông tin thế giới nào được mở khóa ở chương này. Hãy đọc tiếp để mở khóa các mục mới mà không lo bị spoil!'
+            : 'No world notes unlocked yet for this chapter. Keep reading to unlock new entries spoiler-free!'
+        }</p>`;
+        return;
+      }
+
+      const lockedCount = (LORE_BY_CHAPTER[state.lang] || []).filter(item => item.ch > currentNum).length;
+      let html = entries.map(item => `
+        <div class="info-section">
+          <h4>${item.title}</h4>
+          ${item.html}
+        </div>
+      `).join('');
+
+      if (lockedCount > 0) {
+        html += `<p class="info-lock-note">${
+          isVi
+            ? `🔒 Còn ${lockedCount} mục thông tin ở các chương sau đang được ẩn để tránh spoil.`
+            : `🔒 ${lockedCount} later chapter note(s) are hidden to prevent spoilers.`
+        }</p>`;
+      }
+      els.infoBody.innerHTML = html;
     }
 
     async function loadManifest(lang) {
@@ -128,7 +357,6 @@
         window.StoryAudio.playTrack(ch.bgm, ch.mood);
       }
 
-      // Setup scroll-triggered SFX & per-scene BGM switches
       if (sfxObserver) sfxObserver.disconnect();
       const triggered = new WeakSet();
       sfxObserver = new IntersectionObserver((entries) => {
@@ -166,6 +394,13 @@
       localStorage.setItem('tgvt_font', String(state.fontSize));
       applyPrefs();
     });
+    els.btnInfo.addEventListener('click', () => {
+      renderInfoModal();
+      els.infoModal.classList.add('open');
+    });
+    els.btnCloseInfo.addEventListener('click', () => els.infoModal.classList.remove('open'));
+    els.infoModal.addEventListener('click', e => { if (e.target === els.infoModal) els.infoModal.classList.remove('open'); });
+
     els.btnCast.addEventListener('click', () => els.castModal.classList.add('open'));
     els.btnCloseCast.addEventListener('click', () => els.castModal.classList.remove('open'));
     els.castModal.addEventListener('click', e => { if (e.target === els.castModal) els.castModal.classList.remove('open'); });
