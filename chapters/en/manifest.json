@@ -58,6 +58,14 @@
       "file": "chapters/en/ch7.html",
       "bgm": "audio/ch7_discandium.mp3",
       "mood": "underground"
+    },
+    {
+      "id": "ch8",
+      "number": 8,
+      "title": "Chapter 8: Behind the Light",
+      "file": "chapters/en/ch8.html",
+      "bgm": "audio/ch8_mystery.mp3",
+      "mood": "mystery"
     }
   ]
 }
