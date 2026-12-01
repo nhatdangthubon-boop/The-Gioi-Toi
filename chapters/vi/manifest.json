@@ -58,6 +58,14 @@
       "file": "chapters/vi/ch7.html",
       "bgm": "audio/ch7_discandium.mp3",
       "mood": "underground"
+    },
+    {
+      "id": "ch8",
+      "number": 8,
+      "title": "Chương 8: Phía sau ánh sáng",
+      "file": "chapters/vi/ch8.html",
+      "bgm": "audio/ch8_mystery.mp3",
+      "mood": "mystery"
     }
   ]
 }
