@@ -66,6 +66,14 @@
       "file": "chapters/vi/ch8.html",
       "bgm": "audio/ch8_mystery.mp3",
       "mood": "mystery"
+    },
+    {
+      "id": "ch9",
+      "number": 9,
+      "title": "Chương 9: Đường sống",
+      "file": "chapters/vi/ch9.html",
+      "bgm": "audio/ch9_horror.mp3",
+      "mood": "horror"
     }
   ]
 }
