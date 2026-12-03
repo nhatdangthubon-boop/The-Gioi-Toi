@@ -66,6 +66,14 @@
       "file": "chapters/en/ch8.html",
       "bgm": "audio/ch8_mystery.mp3",
       "mood": "mystery"
+    },
+    {
+      "id": "ch9",
+      "number": 9,
+      "title": "Chapter 9: A Way to Live",
+      "file": "chapters/en/ch9.html",
+      "bgm": "audio/ch9_horror.mp3",
+      "mood": "horror"
     }
   ]
 }
