@@ -10,7 +10,8 @@
   --dread-bg: rgba(90, 18, 11, 0.08);
   --bar-bg: rgba(244, 235, 212, 0.94);
   --font-size: 19.5px;
-  --book-font: "Palatino Linotype", "Book Antiqua", Palatino, "Crimson Pro", Georgia, serif;
+  --book-font: "Spectral", Georgia, serif;
+  --heading-font: "Cormorant Garamond", "Spectral", Georgia, serif;
 }
 
 body.dark-mode {
@@ -410,4 +411,16 @@ body.dark-mode .author-doodle-manga img {
   .reader-wrap { padding: 22px 16px 56px; }
   .chapter-heading { font-size: 1.5rem; }
   .chapter-select { max-width: 155px; }
+}
+
+
+/* Spectral + Cormorant Headings */
+.brand-title,
+.chapter-heading,
+.modal-header strong {
+  font-family: var(--heading-font);
+  letter-spacing: 0.02em;
+}
+.chapter-heading {
+  font-weight: 700;
 }
