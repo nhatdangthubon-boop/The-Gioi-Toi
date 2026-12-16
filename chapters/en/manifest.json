@@ -74,6 +74,14 @@
       "file": "chapters/en/ch9.html",
       "bgm": "audio/ch9_horror.mp3",
       "mood": "horror"
+    },
+    {
+      "id": "ch10",
+      "number": 10,
+      "title": "Chapter 10: The Game I",
+      "file": "chapters/en/ch10.html",
+      "bgm": "audio/ch10_the_game.mp3",
+      "mood": "underground"
     }
   ]
 }
