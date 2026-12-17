@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Amatic+SC:wght@700&family=Pangolin&family=Patrick+Hand&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218">
+  <link rel="stylesheet" href="styles.css?v=20261218c">
 </head>
 <body>
   <div id="read-progress" aria-hidden="true"></div>
@@ -107,6 +107,7 @@
         <button id="btn-cast" class="btn" type="button" title="Hồ sơ nhân vật chống spoil">Nhân vật</button>
         <button id="btn-font-dec" class="btn" type="button" title="Giảm cỡ chữ">A-</button>
         <button id="btn-font-inc" class="btn" type="button" title="Tăng cỡ chữ">A+</button>
+        <button id="btn-toggle-cmt" class="btn" type="button" title="Bật / ẩn bong bóng bình luận">💬 Bình luận: Bật</button>
         <button id="btn-theme" class="btn" type="button" title="Chế độ đọc sáng / tối">☾ Tối</button>
       </div>
     </div>
@@ -130,6 +131,23 @@
       <button id="btn-prev" class="nav-btn" type="button">← Chương trước</button>
       <button id="btn-next" class="nav-btn" type="button">Chương sau →</button>
     </nav>
+
+    <section class="chapter-comments-section" id="chapter-comments-section" aria-label="Bình luận cuối chương">
+      <div class="chapter-comments-head">
+        <h3 id="chap-cmt-title">Bình luận cuối chương</h3>
+        <span id="chap-cmt-sub" class="chapter-comments-sub"></span>
+      </div>
+      <form id="chap-cmt-form">
+        <input id="chap-cmt-nick" class="cmt-input" type="text" maxlength="40" placeholder="Biệt danh của bạn...">
+        <textarea id="chap-cmt-text" class="cmt-textarea" maxlength="600" placeholder="Viết cảm nhận của bạn..."></textarea>
+        <div class="cmt-form-row">
+          <span id="chap-char-count" class="cmt-char-count">0/600</span>
+          <button id="chap-cmt-submit" class="cmt-submit" type="submit">Gửi bình luận</button>
+        </div>
+        <div id="chap-cmt-status" class="cmt-status"></div>
+      </form>
+      <div id="chap-cmt-list" class="chapter-comments-list"></div>
+    </section>
   </main>
 
   <button id="btn-top" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
@@ -161,7 +179,7 @@
     <img id="lightbox-img" src="" alt="">
   </div>
 
-  <script src="audio.js?v=20261218"></script>
+  <script src="audio.js?v=20261218c"></script>
   <script>
     const UI_STRINGS = {
       vi: {
@@ -1477,6 +1495,8 @@
       els.content.innerHTML = `<p style="text-align:center;color:var(--muted);">${ui.loading}</p>`;
       const res = await fetch(`${ch.file}?v=${Date.now()}`);
       els.content.innerHTML = await res.text();
+      window.__TGVT_LAST_CHAPTER__ = { lang: state.lang, chapterId: ch.id };
+      window.dispatchEvent(new CustomEvent('tgvt:chapterLoaded', { detail: window.__TGVT_LAST_CHAPTER__ }));
       window.scrollTo({ top: 0, behavior: 'smooth' });
       requestAnimationFrame(() => els.content.classList.remove('is-switching'));
 
@@ -1629,5 +1649,27 @@
     applyPrefs();
     loadManifest(state.lang);
   </script>
+
+  <button id="quote-cmt-pill" type="button">💬 Bình luận câu này</button>
+  <div id="cmt-drawer-backdrop"></div>
+  <aside id="cmt-drawer" role="dialog" aria-label="Bình luận đoạn văn">
+    <div class="cmt-drawer-head">
+      <span id="cmt-drawer-title" class="cmt-drawer-title">Bình luận đoạn văn</span>
+      <button id="cmt-drawer-close" class="btn" type="button">Đóng ✕</button>
+    </div>
+    <div id="cmt-drawer-quote" class="cmt-drawer-quote"></div>
+    <div id="cmt-drawer-list" class="cmt-drawer-list"></div>
+    <form id="drawer-cmt-form" class="cmt-drawer-form">
+      <input id="drawer-cmt-nick" class="cmt-input" type="text" maxlength="40" placeholder="Biệt danh của bạn...">
+      <textarea id="drawer-cmt-text" class="cmt-textarea" maxlength="600" placeholder="Viết bình luận..."></textarea>
+      <div class="cmt-form-row">
+        <span id="drawer-char-count" class="cmt-char-count">0/600</span>
+        <button id="drawer-cmt-submit" class="cmt-submit" type="submit">Gửi bình luận</button>
+      </div>
+      <div id="drawer-cmt-status" class="cmt-status"></div>
+    </form>
+  </aside>
+  <script type="module" src="comments.js?v=20261218c"></script>
+
 </body>
 </html>
