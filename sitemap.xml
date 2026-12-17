@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>./index.html</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>./index.html?lang=vi&amp;ch=1</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=vi&amp;ch=2</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=vi&amp;ch=3</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=vi&amp;ch=4</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=vi&amp;ch=5</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=vi&amp;ch=6</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=vi&amp;ch=7</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=vi&amp;ch=8</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=vi&amp;ch=9</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=vi&amp;ch=10</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=en&amp;ch=1</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=en&amp;ch=2</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=en&amp;ch=3</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=en&amp;ch=4</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=en&amp;ch=5</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=en&amp;ch=6</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=en&amp;ch=7</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=en&amp;ch=8</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=en&amp;ch=9</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>./index.html?lang=en&amp;ch=10</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
