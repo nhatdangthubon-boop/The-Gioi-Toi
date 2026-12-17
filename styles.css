@@ -871,21 +871,21 @@ body {
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(139, 58, 43, 0.06), transparent 55%),
     radial-gradient(ellipse at 50% 100%, rgba(74, 54, 30, 0.11), transparent 65%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+    var(--paper-grain-light);
   background-size: 100% 100%, 100% 100%, 220px 220px;
 }
 
 body.dark-mode {
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(199, 91, 70, 0.08), transparent 55%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    var(--paper-grain-dark);
 }
 
 #cast-modal .modal-card {
   max-width: 980px;
   width: 94vw;
   background-color: var(--bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background-image: var(--paper-grain-light);
 }
 
 .compendium-toolbar {
@@ -1229,17 +1229,17 @@ body.dark-mode .sketch-callout-label {
 }
 
 /* === 4K RETINA CRISP ARCHIVAL COTTON PAPER & IMMERSIVE INK (LIGHT MODE) === */
-html:not(.dark-mode),
+html:not(.dark-mode) { background-color: #EFE5CE !important; }
 body:not(.dark-mode) {
   background-color: #EFE5CE !important;
   background-image:
     radial-gradient(ellipse 92% 84% at 50% 38%, rgba(246, 237, 214, 0.58) 0%, rgba(226, 211, 179, 0.42) 72%, rgba(168, 146, 110, 0.34) 100%),
     radial-gradient(circle at 8% 12%, rgba(138, 110, 74, 0.14) 0%, transparent 40%),
     radial-gradient(circle at 92% 86%, rgba(126, 98, 64, 0.16) 0%, transparent 44%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.22'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23grain)' opacity='0.14'/%3E%3C/svg%3E");
+    var(--paper-grain-light);
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
   background-size: 100% 100%, 100% 100%, 100% 100%, 180px 180px;
-  background-attachment: fixed;
+  background-attachment: scroll;
   color: #1D1712;
   -webkit-font-smoothing: antialiased;
 }
@@ -1251,7 +1251,7 @@ body:not(.dark-mode) .modal-box {
   background-color: #F2E9D2 !important;
   background-image:
     radial-gradient(ellipse 100% 100% at 50% 50%, rgba(249, 242, 224, 0.55) 55%, rgba(188, 166, 128, 0.24) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='fiber'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.16'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23fiber)' opacity='0.10'/%3E%3C/svg%3E");
+    var(--paper-grain-light);
   background-repeat: no-repeat, repeat;
   background-size: 100% 100%, 140px 140px;
   border: 1px solid rgba(92, 74, 52, 0.26);
@@ -1924,53 +1924,44 @@ body:not(.dark-mode) .sketch-art-stage:hover img {
   transform: scale(1.028);
 }
 
-/* Dark Mode: full soft dissolve into obsidian paper */
+/* Dark Mode: Compendium sketches = Cách 1 (chalk glow screen); Novel illustrations = Cách 2 (preserve original art + soft edge dissolve) */
 body.dark-mode .sketch-art-stage img {
+  background: transparent !important;
   mix-blend-mode: screen !important;
-  opacity: 0.90;
-  filter: grayscale(0.85) invert(0.90) sepia(0.14) brightness(0.92) contrast(1.16);
+  opacity: 0.92;
+  filter: grayscale(0.85) invert(0.90) sepia(0.14) brightness(0.96) contrast(1.16);
   -webkit-mask-image: radial-gradient(ellipse 86% 84% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.65) 76%, transparent 100%);
   mask-image: radial-gradient(ellipse 86% 84% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.65) 76%, transparent 100%);
 }
 body.dark-mode .sketch-art-stage:hover img {
   opacity: 0.98;
-  filter: grayscale(0.80) invert(0.91) sepia(0.12) brightness(0.96) contrast(1.18);
+  filter: grayscale(0.80) invert(0.91) sepia(0.12) brightness(1.00) contrast(1.18);
 }
 
-body.dark-mode #chapter-content img,
-body.dark-mode .chapter-body img {
-  mix-blend-mode: normal !important;
-  opacity: 0.96;
-  filter: sepia(0.06) brightness(1.02) contrast(1.06);
-  -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
-  mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
-}
-
-/* 9 pure black-ink transparent RGBA PNGs: invert ink to warm glowing chalk in Dark Mode */
-body.dark-mode #chapter-content img[src*="ch1_img_02.png"],
-body.dark-mode #chapter-content img[src*="ch2_img_03.png"],
-body.dark-mode #chapter-content img[src*="ch2_img_06.png"],
-body.dark-mode #chapter-content img[src*="ch3_img_07.png"],
-body.dark-mode #chapter-content img[src*="ch3_img_08.png"],
-body.dark-mode #chapter-content img[src*="ch3_img_09.png"],
-body.dark-mode #chapter-content img[src*="ch4_img_10.png"],
-body.dark-mode #chapter-content img[src*="ch4_img_11.png"],
-body.dark-mode #chapter-content img[src*="ch6_img_15.png"] {
-  mix-blend-mode: normal !important;
-  opacity: 0.96;
-  filter: invert(0.90) sepia(0.15) brightness(1.08) contrast(1.12) !important;
-  -webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
-  mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
-}
+/* Novel transparent PNG line art in Dark Mode: keep original ink on muted warm night-parchment with feathered edges */
 body.dark-mode #chapter-content img[src$=".png"],
 body.dark-mode .chapter-body img[src$=".png"] {
-  background-color: #E8DEC7 !important;
+  background: #D8CBB2 !important;
   mix-blend-mode: normal !important;
   opacity: 0.96;
-  filter: sepia(0.08) brightness(0.90) contrast(1.05);
+  filter: sepia(0.08) brightness(0.95) contrast(1.06) !important;
   -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
   mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
 }
+
+/* Novel opaque JPG charcoal illustrations in Dark Mode: preserve full highlights with soft feathered edges */
+body.dark-mode #chapter-content img[src$=".jpg"],
+body.dark-mode #chapter-content img[src$=".jpeg"],
+body.dark-mode .chapter-body img[src$=".jpg"],
+body.dark-mode .chapter-body img[src$=".jpeg"] {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+  opacity: 0.96;
+  filter: sepia(0.06) brightness(0.98) contrast(1.06) !important;
+  -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
+}
+
 /* === ALL-DEVICE RESPONSIVE & TOUCH UX OPTIMIZATION (MOBILE / TABLET / DESKTOP) === */
 html, body {
   max-width: 100%;
@@ -2488,4 +2479,123 @@ body.dark-mode .cmt-submit { background: #e0b682; color: #1a1512; }
     transform: translateY(104%);
   }
   #cmt-drawer.open { transform: translateY(0); }
+}
+
+/* === 60 FPS SCROLL & GPU COMPOSITING OPTIMIZATION === */
+#read-progress {
+  width: 100% !important;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+#blurb-intro.hidden,
+#blurb-intro.hidden * {
+  animation: none !important;
+}
+.illus-wrap,
+.chapter-illustration {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+@media (max-width: 780px) {
+  .top-bar,
+  #btn-top {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  body:not(.dark-mode) .top-bar {
+    background: rgba(239, 229, 206, 0.97) !important;
+  }
+  body.dark-mode .top-bar {
+    background: rgba(20, 18, 16, 0.97) !important;
+  }
+}
+
+/* === 60-120FPS SCROLL OPTIMIZATION & DARK MODE IMAGE FIX === */
+:root {
+  --paper-grain-light: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAHlBMVEXk1rrYyq7s3sLw4sYAAAAAAAAAAAAAAAAAAAAAAABuzsRGAAAACHRSTlMuLi4uAAAAAIfOlScAAAPuSURBVHjaNZWLgeMwCEQBNYDkBiS7Adnpv7d7g/aS3cSx+QzDgKzvbTncvFvLNJs9LM1jmkVadusZ/gUG+tW4mbZmpm+fiWnDM3t34z/dsTIuUndnxyzL0wnkxgs7PjK7l60Tc5KPGylL9+jeh7zxzMWXvCL7Aol3Xil/rHmcSuzKlhbyeCwUyh5ZKBsB7mXKye9ciqnbXtGruEJNlulr2uvxEEuWPsTG63hvi0LxWJs2L9uev/eZuufx+bbvjmfglNG6L3gxSoirE4N897rCfZPMnuZft/GtGwphnNJzvHz6+gKD3k3IVJ2KjfSw4te9KoccE1vupzOiBBJ9LN3vAnQNMfrm0PP0H7TEJIplrFy2orpBnwPEL3cgez4iyd/1nOgAUSsEpOKCtBd3uhq+gTf2WJcaExPbQdncowxCBzBJ41z4iBh+ZeQUAmmLBCSmJFXxV5efdvNS5qw3V7hZsVx1HllJMrNEo/JNUUwKG2XEg4prUlvZ48yDI7oShSriL+xuLWzeSHl7613FmN+2fz/7aLnSHzETESYQo+QmTim318AMoLg12ozMNECSObgYF3Sz6d/wDu338vX6mO1u3m+I/drweaB1lL0OTlVfOfSlOaMJKBDSpgjjfc1URliEYeyzaACoCjNg9It83mcFbHr42AXKi3QTLldNEwV+fAv+Krk3FDJHj6jhopexqx1x027/G7mFpmaoKWJ6KlR4UyJG/a0pJZ8CwtUc40EPI9oZVxeN6reueqlX3wyZ9LveUbn12hTExOUNpAJLaZoNNJSCjdRbaMQgBF5RnamOXUqhpLv9ZttPhHYV0tuPCxw9TRbcsy73GyK3rUVT57OjiU84lDIkv6Vlxeowdd1Ki1Wl2oGBSrDaXLWG7DjKgsmXpiVFWdf0hJW2ifAKNjtxqvdUgUTWZmBa3hqoUFstzgy41ptcVef0v/EvTKWb2Hc7W8ZtK5YWWJxNCZcmGPg9wsVQokF0U7vk9rM02XDZzyKs3tQy+V9UPZN6Vi1ysvusLdlrQFVj/1ukWR/a2NLuzd27wtR6le+swdPzQ2PNorIcfqqu0BYu/dQOA+irktZpCMMiSnqMkK9U8TFag8Ubze2adLjU0fpog317pqpgLuHqtb4FoJjyOpKmS8JZO6Lnu+2Wp9WGUd+0F10jSgq7NI6itPBKcKpg9fw/smdn+TmTumaW66mjoKit06r0VTtK8jjtlo2flcipNXQYUtp0OmtDca1kV/ts1EGrDdzPtjsICQ7tSwWHlDS1CW5NPCBvedZEVy01ybUqatABwGqZfs6El/RSFAgY/TouBZKR1+nhkhl+Hwp6dR5EZ67+AZ4gXYG2Xb2bAAAAAElFTkSuQmCC");
+  --paper-grain-dark: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAHlBMVEX15s3/9Nv//OTr3MMAAAAAAAAAAAAAAAAAAAAAAADgugqaAAAACHRSTlMLCwsLAAAAAPWd298AAAQZSURBVHjaLZWJdSwpDEUlSECCBIBJAFz55zb3qb/dx+2iQMtbhJlluHvYiB2xW0trvlazXBaWzdyNt+4ZmXzP8BbGUufteyxZvYxnbvbYbME6/7WZw+11u35ZTqLEZbetfAp5//siMp6ipc1uNizcupJ5/L3JmzSWLgvLB+V5buLnyDWiRa7lZ421CEzYqTCXWqodzurR8lIPNYUaXR6xljV6W761iweiqvI+OcM/5AxFMuKmZb6ZU+HJTi2tAY8BzxqNX4utRbPNhyrTfLHUwDR1xgnhv5M8JaUB3lprj+MnBrmbtwF6i1dCsgefBRbWrVbC9FAFuR0bHmdZ9RZnHDuubEoUPqi7jRPnLGqxc8B//OiztigW9NamiON+zmh7iHBPlQiDg36TbJdOAJ3en4HnH9VNH9P9xWRD8C/ffieAX/HI+4s2Xg7InByRPIwqnUPkfyYC+scLdic9+IBr9XbIEkoPoEc0qFykV5R5AI6IXDtYAWzQbMIhadNFqYBDuTwsEKndLVNfRB0IO5oQoDk4E73FHX/1zqHSA0TRA9QNNCWlhXYQmYqldtr351/XKTZfCeu1aapSilV9jewbgwjulm2pef3kaUsakM5N2pDZ9rA9VMnU4SlxtE466uho/cJt1wp+CNsUIEEfnR9SAVlSLk11E4oXXmqTwk09ScHNqwAp/kiXEmKqEBCTmlzGXdKtf2zHvSsg8pIfurIOX9VmyFT8jYWzABeIQGGkONKv/byhYiQSkV4w0Mq1AlxA47KU++N1ct8ve0pjF8bSniCGBm3h00WD6BFmmagGTd6RxQCrfV3NBLJWwS9lB/ouL7ZQ6yjx135NBuIMRdvy/jLsxl6eRdIGvaUpAMKUuRfQrih8gI7qcMVBShId/oHyQ7Hi5FDcgAcNxp/bKRrB50XLkBR94AtKo/qMu2HzCR5gF1/+atAB0qK/UAddVnj9iqVXQ5AO5QiBIqeVURl+NZmjujK538oCGgMY/B8f0UqAe5dOED/9C2wdvIJyS0ohgFM/3yuJBjoehSF0QPm2jfS2Gt66GFCUvFRi0Md23RAbSWqsANQJpg9TZhBqn0MBQlj47d10I2Cddqf/sJD6r0S0NcHkbw26qF5RxzeEEoNIY1wJRRLd/nnJZtJNv78IW+OKYSQjMCumdWZt9D9UrIOvf0gyJ56+MorwBFSG2n8c8upWWnIZ0KWLs0q9QnOvGsGr7pZ/MyTrVmkyNRnpefxUTAelMI16VBmX2SG5F388YY1XU+83gRgdVsMQLpruyNa2Yig1F6fNGmer52P5091aoyl1tyEt2Ygr0zVaNUN0fcrFLm8Q9Xuu2cktXJcYBtzshsY7U6aX7tdpohzsB9nl9cE1x5TJulhm0+U8Cy/8pb8qSr7s8T99zGcEMc7UewAAAABJRU5ErkJggg==");
+}
+
+/* Eliminate expensive full-height radial gradients & sticky backdrop-filter GPU readbacks */
+body:not(.dark-mode) {
+  background-color: #EFE5CE !important;
+  background-image: var(--paper-grain-light) !important;
+  background-repeat: repeat !important;
+  background-size: 96px 96px !important;
+}
+body.dark-mode {
+  background-color: #141210 !important;
+  background-image: var(--paper-grain-dark) !important;
+  background-repeat: repeat !important;
+  background-size: 96px 96px !important;
+}
+body:not(.dark-mode) .reader-shell,
+body:not(.dark-mode) .chapter-card,
+body:not(.dark-mode) .modal-panel,
+body:not(.dark-mode) .modal-box {
+  background-image: var(--paper-grain-light) !important;
+  background-size: 96px 96px !important;
+  box-shadow: 0 8px 24px rgba(42, 31, 18, 0.12) !important;
+}
+
+/* Remove per-frame GPU blur on sticky top bar & floating back-to-top button */
+.top-bar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(239, 229, 206, 0.97) !important;
+  transform: translateZ(0);
+  will-change: transform;
+}
+body.dark-mode .top-bar {
+  background: rgba(22, 19, 16, 0.96) !important;
+}
+#btn-top {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  will-change: transform, opacity;
+}
+
+/* Skip off-screen paragraph & illustration painting in long chapters (Ch. 6, Ch. 9) */
+#chapter-content {
+  contain: layout style;
+}
+#chapter-content p {
+  contain: style;
+}
+.illus-wrap,
+.chapter-illustration {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+  contain: layout style;
+}
+
+/* Dark Mode Novel Illustrations (Option 2: preserve original art + warm night-paper glow & soft fade) */
+body.dark-mode #chapter-content img[src$=".png"],
+body.dark-mode .chapter-body img[src$=".png"] {
+  background: #D8CBB2 !important;
+  mix-blend-mode: normal !important;
+  opacity: 0.96;
+  filter: sepia(0.08) brightness(0.95) contrast(1.06) !important;
+  -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
+}
+body.dark-mode #chapter-content img[src$=".jpg"],
+body.dark-mode .chapter-body img[src$=".jpg"] {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+  opacity: 0.96;
+  filter: sepia(0.06) brightness(0.98) contrast(1.06) !important;
+  -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
+}
+
+/* Dark Mode Character/Monster Compendium Sketches (Option 1: luminous inverted chalk on obsidian) */
+body.dark-mode .sketch-art-stage img {
+  background: transparent !important;
+  mix-blend-mode: screen !important;
+  opacity: 0.92;
+  filter: grayscale(0.85) invert(0.90) sepia(0.14) brightness(0.96) contrast(1.16) !important;
+  -webkit-mask-image: radial-gradient(ellipse 86% 84% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.65) 76%, transparent 100%);
+  mask-image: radial-gradient(ellipse 86% 84% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.65) 76%, transparent 100%);
 }
