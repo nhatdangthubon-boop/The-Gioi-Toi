@@ -1939,12 +1939,29 @@ body.dark-mode .sketch-art-stage:hover img {
 }
 
 /* Novel transparent PNG line art in Dark Mode: keep original ink on muted warm night-parchment with feathered edges */
+/* Dark Mode — Novel illustrations (Option 2: keep original ink/lighting, no invert) */
+/* Dark Mode Option 2 for novel illustrations: preserve original ink/light without inverting */
+body.dark-mode #chapter-content img,
+body.dark-mode .chapter-body img {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+  opacity: 0.96;
+  filter: sepia(0.06) brightness(0.98) contrast(1.06) !important;
+  -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
+}
+body.dark-mode #chapter-content img[src$=".png"],
+body.dark-mode .chapter-body img[src$=".png"] {
+  background: #D8CBB2 !important;
+  filter: sepia(0.08) brightness(0.95) contrast(1.06) !important;
+}
+/* Transparent PNG line-art in Dark Mode: soft muted night-parchment backdrop that feathers smoothly into dark page */
 body.dark-mode #chapter-content img[src$=".png"],
 body.dark-mode .chapter-body img[src$=".png"] {
   background: #D8CBB2 !important;
   mix-blend-mode: normal !important;
   opacity: 0.96;
-  filter: sepia(0.08) brightness(0.95) contrast(1.06) !important;
+  filter: sepia(0.08) brightness(0.95) contrast(1.06);
   -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
   mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.68) 78%, rgba(0, 0, 0, 0.22) 92%, transparent 100%);
 }
