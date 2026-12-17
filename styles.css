@@ -2599,3 +2599,64 @@ body.dark-mode .sketch-art-stage img {
   -webkit-mask-image: radial-gradient(ellipse 86% 84% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.65) 76%, transparent 100%);
   mask-image: radial-gradient(ellipse 86% 84% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.65) 76%, transparent 100%);
 }
+
+/* === ULTRA-SMOOTH 60-120FPS SCROLL LAYER CACHE FIX === */
+body {
+  text-rendering: auto !important;
+}
+
+/* Pure GPU-only progress bar (zero box-shadow/transition repaint per frame) */
+#read-progress {
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+/* Disable content-visibility: auto on illustrations to eliminate scroll-in decode/mask stutter spikes */
+.illus-wrap,
+.chapter-illustration {
+  content-visibility: visible !important;
+  contain: layout style !important;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Light Mode: isolate blend inside figure so GPU caches 1 static texture instead of re-blending scrolling body every frame */
+body:not(.dark-mode) .illus-wrap,
+body:not(.dark-mode) .chapter-illustration {
+  isolation: isolate !important;
+  background-color: #EFE5CE !important;
+  background-image: var(--paper-grain-light) !important;
+  background-repeat: repeat !important;
+  background-size: 96px 96px !important;
+}
+
+/* Promote chapter images to static GPU textures & remove expensive hover filter/scale repaints */
+#chapter-content img,
+.chapter-body img,
+.illus-wrap img,
+.chapter-illustration img {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  transition: none !important;
+  box-shadow: none !important;
+}
+#chapter-content img:hover,
+.illus-wrap img:hover,
+.chapter-illustration img:hover {
+  transform: translateZ(0) !important;
+  box-shadow: none !important;
+}
+
+/* Eliminate hover transition storms across hundreds of paragraphs while scrolling */
+#chapter-content p.commentable-p,
+.p-cmt-btn {
+  transition: none !important;
+}
+
+/* Remove remaining backdrop-filter blurs on modals/overlays so opening/scrolling never stalls GPU */
+.modal-backdrop,
+#lightbox-modal,
+.audio-bar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
