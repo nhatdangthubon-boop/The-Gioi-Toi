@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="Thế giới &amp; Tôi — Web Reader">
   <meta property="og:title" content="Thế giới &amp; Tôi (The World &amp; I) — Tiểu thuyết Dark Fantasy Song ngữ">
   <meta property="og:description" content="Biến cố giao thoa ba thế giới ngày 25/11/2026 tại Đà Nẵng: những sinh vật biến dị, Sổ tay thực địa tương tác và trò chơi sinh tử The Game mùa 249.">
-  <meta property="og:image" content="https://nhatdangthubon-boop.github.io/The-Gioi-Toi/assets/cover.jpg">
+  <meta property="og:image" content="https://nhatdangthubon-boop.github.io/The-Gioi-Toi/assets/cover.jpg?v=20261218e">
   <meta property="og:image:alt" content="Bìa tiểu thuyết Thế giới &amp; Tôi — (Đ) và Khanhbietve">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:locale:alternate" content="en_US">
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Thế giới &amp; Tôi (The World &amp; I)">
   <meta name="twitter:description" content="Tiểu thuyết dark fantasy &amp; kinh dị tâm lý song ngữ Việt – Anh của (Đ) và Khanhbietve, kèm Sổ tay Nhân vật &amp; Quái vật mở khóa theo chương.">
-  <meta name="twitter:image" content="https://nhatdangthubon-boop.github.io/The-Gioi-Toi/assets/cover.jpg">
+  <meta name="twitter:image" content="https://nhatdangthubon-boop.github.io/The-Gioi-Toi/assets/cover.jpg?v=20261218e">
 
   <!-- Structured Data (JSON-LD Book Schema) -->
   <script type="application/ld+json">
@@ -43,7 +43,7 @@
     "inLanguage": ["vi", "en"],
     "genre": ["Dark Fantasy", "Psychological Horror", "Mystery", "Survival"],
     "bookFormat": "https://schema.org/EBook",
-    "image": "https://nhatdangthubon-boop.github.io/The-Gioi-Toi/assets/cover.jpg",
+    "image": "https://nhatdangthubon-boop.github.io/The-Gioi-Toi/assets/cover.jpg?v=20261218e",
     "description": "Tiểu thuyết dark fantasy song ngữ Việt – Anh về hiện tượng giao thoa ba chiều không gian Ascandium, Medium và Discandium ngày 25/11/2026."
   }
   </script>
@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Amatic+SC:wght@700&family=Pangolin&family=Patrick+Hand&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218d">
+  <link rel="stylesheet" href="styles.css?v=20261218e">
 </head>
 <body>
   <div id="read-progress" aria-hidden="true"></div>
@@ -74,19 +74,29 @@
           <button id="btn-intro-theme" class="btn" type="button">☾ Tối</button>
         </div>
       </div>
-      <h1 id="intro-title" class="intro-title">Thế giới &amp; Tôi</h1>
-      <div class="intro-rule"></div>
-      <div id="intro-quote" class="intro-quote">“Tại nơi không gian thời gian giao thoa, vùng đất chúng ta từng biết sẽ biến thành mảnh đất thánh… nơi con người chỉ còn là hạt cát.”</div>
-      <p id="intro-p1" class="intro-p p1">Đà Nẵng, tháng 11 năm 2026. Suốt hai mươi năm, những vụ mất tích không dấu vết cứ âm thầm diễn ra mà chẳng ai tìm nổi lời giải — cho đến đêm bạn thân của Lê Hoàng Đạt bỗng nhiên biến mất ngay trong căn phòng khóa kín.</p>
-      <p id="intro-p2" class="intro-p p2">Đúng 21:00 tối hôm sau, mặt đất rung chuyển, thời gian đứt gãy, và những thứ không thuộc về thế giới này bắt đầu bước ra từ bóng tối. Không anh hùng được chọn, không phép màu miễn phí — chỉ có những học sinh lớp 12 bình thường bị ném thẳng vào cuộc chiến sinh tồn, nơi mỗi năng lực thức tỉnh đều đòi một cái giá rợn người… và đôi khi thứ khiến người ta lạnh sống lưng nhất không phải là quái vật, mà là sự thật ẩn giấu phía sau chúng.</p>
-      <div class="intro-tags">
-        <span class="intro-tag">Dark Fantasy</span>
-        <span class="intro-tag">Mystery</span>
-        <span class="intro-tag">Survival</span>
-        <span class="intro-tag">Psychological Horror</span>
-      </div>
-      <div class="intro-cta-wrap">
-        <button id="btn-enter-book" class="btn-enter-book" type="button">✦ Mở sách · Bắt đầu đọc ✦</button>
+      <div class="intro-grid">
+        <div class="intro-cover-wrap">
+          <button id="intro-cover-trigger" class="intro-cover-frame" type="button" aria-label="Phóng to bìa sách Thế giới &amp; Tôi">
+            <img id="intro-cover-img" class="intro-cover-img" src="assets/cover.jpg?v=20261218e" alt="Bìa tiểu thuyết Thế giới &amp; Tôi — Phần 1" width="832" height="1248" decoding="async" fetchpriority="high">
+          </button>
+          <span id="intro-cover-hint" class="intro-cover-hint">🔍 Bấm vào bìa để phóng to</span>
+        </div>
+        <div class="intro-content">
+          <h1 id="intro-title" class="intro-title">Thế giới &amp; Tôi</h1>
+          <div class="intro-rule"></div>
+          <div id="intro-quote" class="intro-quote">“Tại nơi không gian thời gian giao thoa, vùng đất chúng ta từng biết sẽ biến thành mảnh đất thánh… nơi con người chỉ còn là hạt cát.”</div>
+          <p id="intro-p1" class="intro-p p1">Đà Nẵng, tháng 11 năm 2026. Suốt hai mươi năm, những vụ mất tích không dấu vết cứ âm thầm diễn ra mà chẳng ai tìm nổi lời giải — cho đến đêm bạn thân của Lê Hoàng Đạt bỗng nhiên biến mất ngay trong căn phòng khóa kín.</p>
+          <p id="intro-p2" class="intro-p p2">Đúng 21:00 tối hôm sau, mặt đất rung chuyển, thời gian đứt gãy, và những thứ không thuộc về thế giới này bắt đầu bước ra từ bóng tối. Không anh hùng được chọn, không phép màu miễn phí — chỉ có những học sinh lớp 12 bình thường bị ném thẳng vào cuộc chiến sinh tồn, nơi mỗi năng lực thức tỉnh đều đòi một cái giá rợn người… và đôi khi thứ khiến người ta lạnh sống lưng nhất không phải là quái vật, mà là sự thật ẩn giấu phía sau chúng.</p>
+          <div class="intro-tags">
+            <span class="intro-tag">Dark Fantasy</span>
+            <span class="intro-tag">Mystery</span>
+            <span class="intro-tag">Survival</span>
+            <span class="intro-tag">Psychological Horror</span>
+          </div>
+          <div class="intro-cta-wrap">
+            <button id="btn-enter-book" class="btn-enter-book" type="button">✦ Mở sách · Bắt đầu đọc ✦</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1257,6 +1267,8 @@
       document.getElementById('intro-p1').textContent = c.p1;
       document.getElementById('intro-p2').textContent = c.p2;
       els.btnEnterBook.textContent = c.cta;
+      const hintEl = document.getElementById('intro-cover-hint');
+      if (hintEl) hintEl.textContent = state.lang === 'en' ? '🔍 Click cover to zoom' : '🔍 Bấm vào bìa để phóng to';
     }
 
     function getCurrentChapterNum() {
@@ -1648,6 +1660,15 @@
     els.btnCloseCast.addEventListener('click', () => els.castModal.classList.remove('open'));
     els.castModal.addEventListener('click', e => { if (e.target === els.castModal) els.castModal.classList.remove('open'); });
 
+    const introCoverTrigger = document.getElementById('intro-cover-trigger');
+    const introCoverImg = document.getElementById('intro-cover-img');
+    if (introCoverTrigger && introCoverImg && els.lightbox && els.lightboxImg) {
+      introCoverTrigger.addEventListener('click', () => {
+        els.lightboxImg.src = introCoverImg.src;
+        els.lightboxImg.alt = introCoverImg.alt;
+        els.lightbox.classList.add('open');
+      });
+    }
     els.lightbox.addEventListener('click', () => els.lightbox.classList.remove('open'));
 
     document.addEventListener('keydown', e => {
