@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: /sitemap.xml
+Sitemap: https://nhatdangthubon-boop.github.io/The-Gioi-Toi/sitemap.xml

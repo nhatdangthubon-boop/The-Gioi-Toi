@@ -400,7 +400,7 @@ function checkSelection() {
 function initCommentEvents() {
   document.addEventListener("mouseup", () => setTimeout(checkSelection, 20));
   document.addEventListener("touchend", () => setTimeout(checkSelection, 120));
-  document.addEventListener("scroll", () => { if (quotePill) quotePill.style.display = "none"; }, { passive: true });
+  document.addEventListener("scroll", () => { if (quotePill && quotePill.style.display !== "none") quotePill.style.display = "none"; }, { passive: true });
 
   if (quotePill) {
     quotePill.addEventListener("mousedown", (e) => e.preventDefault());
