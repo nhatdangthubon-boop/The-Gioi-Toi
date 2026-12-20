@@ -2848,3 +2848,12 @@ body.dark-mode .intro-cover-frame {
     font-size: 1.7rem;
   }
 }
+
+/* Fix: Transparent PNG line-art inside dark Lightbox needs warm paper backing */
+#lightbox-img {
+  background: #F4ECE0 !important;
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  opacity: 1 !important;
+}
