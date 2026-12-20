@@ -82,6 +82,14 @@
       "file": "chapters/en/ch10.html",
       "bgm": "audio/ch10_the_game.mp3",
       "mood": "underground"
+    },
+    {
+      "id": "ch11",
+      "number": 11,
+      "title": "Chapter 11: The Gamble",
+      "file": "chapters/en/ch11.html",
+      "bgm": "audio/ch9_horror.mp3",
+      "mood": "horror"
     }
   ]
 }
