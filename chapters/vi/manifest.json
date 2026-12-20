@@ -82,6 +82,14 @@
       "file": "chapters/vi/ch10.html",
       "bgm": "audio/ch10_the_game.mp3",
       "mood": "underground"
+    },
+    {
+      "id": "ch11",
+      "number": 11,
+      "title": "Chương 11: Canh Bạc",
+      "file": "chapters/vi/ch11.html",
+      "bgm": "audio/ch9_horror.mp3",
+      "mood": "horror"
     }
   ]
 }
