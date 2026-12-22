@@ -90,6 +90,14 @@
       "file": "chapters/en/ch11.html",
       "bgm": "audio/ch9_horror.mp3",
       "mood": "horror"
+    },
+    {
+      "id": "ch12",
+      "number": 12,
+      "title": "Chapter 12: The Game II",
+      "file": "chapters/en/ch12.html",
+      "bgm": "audio/ch10_the_game.mp3",
+      "mood": "underground"
     }
   ]
 }
