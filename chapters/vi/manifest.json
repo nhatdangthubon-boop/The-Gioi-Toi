@@ -98,6 +98,14 @@
       "file": "chapters/vi/ch12.html",
       "bgm": "audio/ch10_the_game.mp3",
       "mood": "underground"
+    },
+    {
+      "id": "ch13",
+      "number": 13,
+      "title": "Chương 13: The Game III",
+      "file": "chapters/vi/ch13.html",
+      "bgm": "audio/ch10_the_game.mp3",
+      "mood": "underground"
     }
   ]
 }
