@@ -106,6 +106,14 @@
       "file": "chapters/vi/ch13.html",
       "bgm": "audio/ch10_the_game.mp3",
       "mood": "underground"
+    },
+    {
+      "id": "ch14",
+      "number": 14,
+      "title": "Chương 14: The Game IV",
+      "file": "chapters/vi/ch14.html",
+      "bgm": "audio/ch10_the_game.mp3",
+      "mood": "underground"
     }
   ]
 }
